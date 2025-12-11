@@ -1,0 +1,20 @@
+@page "/news/detail/{Slug}"
+
+<PageTitle>This is News Detail page</PageTitle>
+
+<div>
+    Hi, this news detail page, with id @Slug
+</div>
+
+@code {
+    // Parameter Blazor secara otomatis mengisi properti C# yang didefinisikan dengan atribut [Parameter]
+    // Nama properti (Id dan Slug) harus sama persis dengan nama di kurung kurawal {} pada direktif @page.
+
+    [Parameter]
+    public string? Slug {get; set;}
+
+    protected override async Task OnInitializedAsync()
+    {
+        Console.WriteLine($"Slug: {Slug}");
+    }
+}
