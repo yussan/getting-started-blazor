@@ -2,4 +2,42 @@
 
 <PageTitle>News</PageTitle>
 
-<strong>Welcome</strong> and hello, this is news page.
+@if (data == null) {
+        <p>Loading...</p>
+} else {
+    <div>
+        <strong>News Data</strong>
+        @foreach (var n in data) {
+            <p>@n.Title</p>
+        }
+    </div>
+}
+
+@code {
+    private Data[]? data;
+
+    protected override async Task OnInitializedAsync() {
+        //simulation loading on fetching data
+        await Task.Delay(500);
+
+        var startDate = DateOnly.FromDateTime(DateTime.Now);
+        data = new Data[] {
+            new Data {
+                Id= 1, 
+                Date = new DateTime(2025, 12, 1),
+                Title = "Peluncuran Gunung Kembar"
+            },
+            new Data {
+                Id= 2, 
+                Date = new DateTime(2025, 12, 2),
+                Title = "Buku Keren Siap Dibaca"
+            }
+        };
+    }
+
+    private class Data {
+        public DateTime Date { get; set; }
+        public string? Title { get; set; }
+        public int Id {get; set; } 
+    }
+}
